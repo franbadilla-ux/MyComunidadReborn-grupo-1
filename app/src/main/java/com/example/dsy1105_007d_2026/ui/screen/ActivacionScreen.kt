@@ -1,5 +1,6 @@
 package com.example.dsy1105_007d_2026.ui.screen
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,7 +44,8 @@ fun ActivacionScreen(viewModel: OportunidadViewModel = viewModel()) {
             items(confirmadas, key = { it.id }) { o ->
                 var resultado by remember { mutableStateOf(o.observaciones) }
 
-                Card(Modifier.padding(top = 8.dp)) {
+                Card(Modifier.padding(top = 8.dp)
+                    .animateContentSize()) {
                     Column(Modifier.padding(16.dp)) {
                         Text(o.nombreOportunidad)
                         Text("Tipo: ${o.tipo}")

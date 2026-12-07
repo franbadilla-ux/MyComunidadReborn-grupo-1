@@ -3,6 +3,11 @@ package com.example.dsy1105_007d_2026.navigation
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,7 +67,10 @@ Column(Modifier.fillMaxSize()) {
     NavHost(
         navController = navController,
         startDestination = "login",
-        modifier = Modifier.weight(1f)
+        modifier = Modifier.weight(1f),
+        enterTransition = { fadeIn(tween(300)) + slideInHorizontally { it/4 } },
+        popEnterTransition = { fadeIn(tween(300)) },
+        popExitTransition = {fadeOut(tween(300)) + slideOutHorizontally { it / 4 } }
     ) {
         // Login (HomeScreen): navega a "menu/{usuario}" al iniciar sesión
         composable("login") {

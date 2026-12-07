@@ -1,5 +1,7 @@
 package com.example.dsy1105_007d_2026.ui.screen
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dsy1105_007d_2026.data.model.Prioridad
@@ -39,11 +42,21 @@ fun SupervisionScreen(viewModel: OportunidadViewModel = viewModel()) {
 
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(lista, key = { it.id }) { o ->
-                Card(Modifier.fillMaxWidth()) {
+                //Color
+                val colorPrioridad by animateColorAsState(
+                    targetValue = when (o.prioridad){
+                        Prioridad.ALTA -> Color(0xFFD32F2F)
+                        Prioridad.MEDIA -> Color(0xFFF57C00)
+                        Prioridad.BAJA -> Color((0xFF388E3C))
+                    }, label = "colorPrioridad"
+                )
+
+                Card(Modifier.fillMaxWidth()
+                    .animateContentSize()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(o.nombreOportunidad, style = MaterialTheme.typography.titleMedium)
                         Text("Estado: ${o.estado.name}")
-                        Text("Prioridad: ${o.prioridad.name}")
+                        Text("Prioridad: ${o.prioridad.name}", color = colorPrioridad)
 
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Prioridad.entries.forEach { p ->

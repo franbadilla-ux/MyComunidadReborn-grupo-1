@@ -1,5 +1,6 @@
 package com.example.dsy1105_007d_2026.view
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.*
 //Inicio cambio
 import androidx.compose.foundation.lazy.LazyColumn
@@ -141,7 +142,8 @@ fun ListaOportunidadesScreen(
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 items(lista, key = { it.id }) { oportunidad ->
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    Card(modifier = Modifier.fillMaxWidth()
+                        .animateContentSize()) {
                         Column(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
