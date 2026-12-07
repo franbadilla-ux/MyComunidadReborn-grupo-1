@@ -1,9 +1,11 @@
 package com.example.dsy1105_007d_2026.ui.screen
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
@@ -29,7 +31,8 @@ fun ActivacionScreen(viewModel: OportunidadViewModel = viewModel()) {
     val confirmadas = oportunidades.filterNotNull()
         .filter { it.estado == EstadoOportunidad.PARTICIPACION_CONFIRMADA }
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Gestión de activaciones")
 
         if (confirmadas.isEmpty()) {

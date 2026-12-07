@@ -1,8 +1,10 @@
 package com.example.dsy1105_007d_2026.ui.screen
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
@@ -21,7 +23,8 @@ fun HistorialScreen(id: Long, viewModel: OportunidadViewModel = viewModel()) {
     val historial by remember(id) { viewModel.historial(id) }
         .collectAsState(initial = emptyList())
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Historial de cambios")
 
         if (historial.isEmpty()) Text("Sin cambios registrados")

@@ -14,6 +14,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.dsy1105_007d_2026.ui.screen.ActivacionScreen
@@ -31,6 +32,18 @@ import com.example.dsy1105_007d_2026.view.ProductoFormScreen
 import com.example.dsy1105_007d_2026.view.QrScannerScreen
 import com.example.dsy1105_007d_2026.viewmodel.QrViewModel
 import com.example.dsy1105_007d_2026.viewmodel.UsuarioViewModel
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
@@ -38,12 +51,18 @@ fun AppNavigation() {
     //  Aquí creamos el ViewModel una sola vez
     val usuarioViewModel: UsuarioViewModel = viewModel()
 
+    //elementos extra para hacer funcionar el boton de regresar
+    val rutaActual = navController.currentBackStackEntryAsState().value?.destination?.route
+    val enMenu = rutaActual?.startsWith("menu") == true
+    val mostrarVolver = rutaActual != null && rutaActual != "login"
 
 
 
+Column(Modifier.fillMaxSize()) {
     NavHost(
         navController = navController,
-        startDestination = "login"
+        startDestination = "login",
+        modifier = Modifier.weight(1f)
     ) {
         // Login (HomeScreen): navega a "menu/{usuario}" al iniciar sesión
         composable("login") {
@@ -58,7 +77,7 @@ fun AppNavigation() {
         }
 
         composable("menu") {
-            DrawerMenu(username="Prueba", navController)
+            DrawerMenu(username = "Prueba", navController)
         }
         // Menú con el usuario que inició sesión (lo usa HomeScreen)
         composable(
@@ -117,7 +136,7 @@ fun AppNavigation() {
         }
         //Pide el permiso de cámara y muestra el escáner QR
         @Composable
-         fun QrRoute(navController: NavController) {
+        fun QrRoute(navController: NavController) {
             val context = LocalContext.current
             val qrViewModel: QrViewModel = viewModel()
 
@@ -162,6 +181,24 @@ fun AppNavigation() {
         }
 
     }
+    if (mostrarVolver) {
+        Button(
+            onClick = {
+                if (enMenu) {
+                    navController.navigate("login") { popUpTo(0) }
+                } else {
+                    navController.popBackStack()
+                }
+            },
+            modifier = Modifier
+                .navigationBarsPadding()
+                .padding(16.dp)
+        ) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
+            Text(if (enMenu) " Cerrar sesión" else " Volver")
+        }
+    }
+}
 }
 @Composable
 private fun QrRoute(navController: NavController) {

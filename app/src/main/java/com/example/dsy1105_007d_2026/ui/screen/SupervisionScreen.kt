@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
@@ -29,7 +30,8 @@ fun SupervisionScreen(viewModel: OportunidadViewModel = viewModel()) {
     val oportunidades by viewModel.oportunidades.collectAsState()
     val lista = oportunidades.filterNotNull()
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Supervisión y prioridades", style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
         Text("Total: ${lista.size}  ·  Prioridad alta: ${lista.count { it.prioridad == Prioridad.ALTA }}")
