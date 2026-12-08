@@ -75,6 +75,10 @@ dependencies {
     // Dependencias para la navegacion con Jetpack Compose
     implementation("androidx.navigation:navigation-compose:2.7.7")
 
+    //Dependencias del retrofit
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
     // Dependencias Room
     val roomVersion = "2.8.4"
 

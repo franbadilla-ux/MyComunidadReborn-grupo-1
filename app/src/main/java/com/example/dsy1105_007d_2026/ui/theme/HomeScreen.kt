@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -87,6 +89,7 @@ fun HomeScreen(
                     // Evita que quede oculto
                     .fillMaxSize() // Hace que la columnna tome el todo el tamaño
                     .padding(16.dp)
+                    .verticalScroll(rememberScrollState())
                     .background(Color(0xFFF0F0F0)), // gris Claro
                 verticalArrangement = Arrangement.spacedBy(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally  // Centra horizontalmente
@@ -104,7 +107,7 @@ fun HomeScreen(
                     contentDescription = "Logo App",
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(150.dp),
+                        .height(120.dp),
                     contentScale = ContentScale.Fit
                     // Ajusta la imagen para que encaje dentro del espacio
 
@@ -181,7 +184,7 @@ fun HomeScreen(
 
 
 
-                Spacer(modifier = Modifier.height(66.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
 
 
@@ -212,6 +215,9 @@ Text(if(state.isLoading) "Validando" else "Inicio sesion")
                 } // fin boton
                 TextButton(onClick = { navController.navigate("registro") }) {
                     Text("¿No tienes cuenta? Regístrate")
+                }
+                TextButton(onClick = { navController.navigate("recuperar") }) {
+                    Text("¿Olvidaste tu contraseña?")
                 }
 
             }// fin Contenido

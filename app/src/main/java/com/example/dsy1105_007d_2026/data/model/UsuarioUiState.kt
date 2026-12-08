@@ -7,5 +7,8 @@ data class UsuarioUiState(
     val clave: String = "",               // Contraseña
     val direccion: String = "",           // Dirección del usuario
     val aceptaTerminos: Boolean = false,  // Confirmación de términos
+    val usuario: String = "",
+    val cargando: Boolean = false,
+    val errorServidor: String? = null,
     val errores: UsuarioErrores = UsuarioErrores() // Objeto que contiene los errores por campo
 )

@@ -49,6 +49,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.dsy1105_007d_2026.ui.screen.RecuperarScreen
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
@@ -78,6 +79,10 @@ Column(Modifier.fillMaxSize()) {
         }
         composable("registro") {
             RegistroScreen(navController, usuarioViewModel)
+        }
+
+        composable("recuperar") {
+            RecuperarScreen(navController)
         }
 
         composable("resumen") {

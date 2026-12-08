@@ -22,6 +22,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.dsy1105_007d_2026.viewmodel.UsuarioViewModel
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 @Composable
 fun RegistroScreen(
@@ -33,9 +35,24 @@ fun RegistroScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(16.dp)
+            .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        // Campo usuario
+        OutlinedTextField(
+            value = estado.usuario,
+            onValueChange = viewModel::onUsuarioChange,
+            label = { Text("Usuario") },
+            singleLine = true,
+            isError = estado.errores.usuario != null,
+            supportingText = {
+                estado.errores.usuario?.let {
+                    Text(text = it, color = MaterialTheme.colorScheme.error)
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
 
         // Campo nombre
         OutlinedTextField(
@@ -118,21 +135,21 @@ fun RegistroScreen(
             Text("Acepto los términos y condiciones")
         }
 
+        estado.errores.terminos?.let {
+            Text(it, color = MaterialTheme.colorScheme.error)
+        }
+        estado.errorServidor?.let {
+            Text(it, color = MaterialTheme.colorScheme.error)
+        }
+
 
         // Botón: enviar
         Button(
-            onClick = {
-                viewModel.guardar {
-                    //navController.navigate("resumen")
-                    navController.navigate("oportunidad")
-                }
-                /*if (viewModel.validarFormulario()) {
-                    navController.navigate("resumen")
-                }*/
-            },
+            onClick = { viewModel.guardar { navController.popBackStack() } },
+            enabled = !estado.cargando,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Registrar")
+            Text(if (estado.cargando) "Registrando..." else "Registrar")
         }
     }
 }

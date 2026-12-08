@@ -12,6 +12,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.example.dsy1105_007d_2026.data.remote.ApiClient
+import com.example.dsy1105_007d_2026.data.remote.RegistroRequest
+import com.example.dsy1105_007d_2026.data.remote.mensajeApi
 
 
 // Agregar
@@ -36,6 +39,11 @@ class UsuarioViewModel(app: Application) : AndroidViewModel(app) {
                 errores = it.errores.copy(nombre = null)
             )
         }
+    }
+
+    fun onUsuarioChange(valor: String) {
+        _estado.update { it.copy(usuario = valor,
+            errores = it.errores.copy(usuario = null)) }
     }
 
     // Actualiza el campo correo
@@ -77,55 +85,40 @@ class UsuarioViewModel(app: Application) : AndroidViewModel(app) {
 
     // Validación global del formulario
     fun validarFormulario(): Boolean {
-        val estadoActual = _estado.value
-
+        val e = _estado.value
         val errores = UsuarioErrores(
-            nombre = if (estadoActual.nombre.isBlank())
-                "Campo obligatorio"
-            else null,
-
-            correo = if (!estadoActual.correo.contains("@"))
-                "Correo inválido"
-            else null,
-
-            clave = if (estadoActual.clave.length < 6)
-                "Debe tener al menos 6 caracteres"
-            else null,
-
-            direccion = if (estadoActual.direccion.isBlank())
-                "Campo obligatorio"
-            else null
+            usuario = if (e.usuario.isBlank()) "Campo obligatorio" else null,
+            nombre = if (e.nombre.isBlank()) "Campo obligatorio" else null,
+            correo = if (!e.correo.contains("@")) "Correo inválido" else null,
+            clave = if (e.clave.length < 6) "Debe tener al menos 6 caracteres" else null,
+            direccion = if (e.direccion.isBlank()) "Campo obligatorio" else null,
+            terminos = if (!e.aceptaTerminos) "Debes aceptar los términos" else null
         )
-
         val hayErrores = listOfNotNull(
-            errores.nombre,
-            errores.correo,
-            errores.clave,
-            errores.direccion,
-            errores.terminos
+            errores.usuario, errores.nombre, errores.correo,
+            errores.clave, errores.direccion, errores.terminos
         ).isNotEmpty()
 
-        _estado.update {
-            it.copy(errores = errores)
-        }
-
+        _estado.update { it.copy(errores = errores) }
         return !hayErrores
     }
 
     // Agregar
     // Guarda en Room
     fun guardar(onListo: () -> Unit) {
+        if (!validarFormulario()) return
         val a = _estado.value
+        _estado.update { it.copy(cargando = true, errorServidor = null) }
         viewModelScope.launch {
-            dao.insertar(
-                UsuarioEntity(
-                    nombre = a.nombre,
-                    correo = a.correo,
-                    clave = a.clave,
-                    direccion = a.direccion
+            try {
+                ApiClient.usuarios.registro(
+                    RegistroRequest(a.usuario.trim(), a.nombre.trim(), a.correo.trim(), a.clave)
                 )
-            )
-            onListo()
+                _estado.value = UsuarioUiState()   // limpia el formulario
+                onListo()
+            } catch (e: Exception) {
+                _estado.update { it.copy(cargando = false, errorServidor = e.mensajeApi()) }
+            }
         }
     }
 //Hasta aqui
