@@ -22,6 +22,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.DateRange
 
 @Composable
 fun DrawerMenu(
@@ -140,6 +142,25 @@ fun DrawerMenu(
                     }
                 )
             }// lo ven todos
+
+            item {
+                NavigationDrawerItem(
+                    label = { Text("Mi perfil") },
+                    selected = false,
+                    onClick = { navController.navigate("perfil") },
+                    icon = { Icon(Icons.Default.Person, contentDescription = "Perfil") }
+                )
+            } // cosas de perfil
+
+            //Feiados
+            item {
+                NavigationDrawerItem(
+                    label = { Text("Feriados de Chile") },
+                    selected = false,
+                    onClick = { navController.navigate("feriados") },
+                    icon = { Icon(Icons.Default.DateRange, contentDescription = "Feriados") }
+                )
+            }
         }
 
 

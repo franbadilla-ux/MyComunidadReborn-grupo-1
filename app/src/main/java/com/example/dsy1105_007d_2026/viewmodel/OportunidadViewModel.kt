@@ -17,13 +17,17 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import android.widget.Toast
+import com.example.dsy1105_007d_2026.data.remote.mensajeApi
+import com.example.dsy1105_007d_2026.domain.TipoOportunidad
 
-class OportunidadViewModel(app : Application) : AndroidViewModel(app) {
+class OportunidadViewModel(
+    app: Application,
+    private val repository: OportunidadRepository
+) : AndroidViewModel(app) {
 
-    private val db = OportunidadDatabase.getDatabase(app)
-
-    //El dao esta en el val de abajo repository
-    private val repository = OportunidadRepository(db.oportunidadDao(), db.historialDao())
+    // Constructor que usa la app real (es el que usa viewModel())
+    constructor(app: Application) : this(app, crearRepositorio(app))
 
     private val _estado = MutableStateFlow(OportunidadUiState())
 
@@ -31,6 +35,29 @@ class OportunidadViewModel(app : Application) : AndroidViewModel(app) {
 
     val oportunidades: StateFlow<List<OportunidadEntity?>> = repository.oportunidades
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    // Al abrir, baja la lista del servidor. Si no hay conexión, queda la copia local.
+    init {
+        viewModelScope.launch {
+            try { repository.refrescar() } catch (e: Exception) { }
+        }
+    }
+
+    // Ejecuta una operación de red; si falla, muestra el mensaje del servidor
+    private fun llamar(bloque: suspend () -> Unit) {
+        viewModelScope.launch {
+            try {
+                bloque()
+            } catch (e: Exception) {
+                Toast.makeText(getApplication<Application>(), e.mensajeApi(), Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    fun cargarHistorial(id: Long) {
+        viewModelScope.launch {
+            try { repository.refrescarHistorial(id) } catch (e: Exception) { }
+        }
+    }
 
     fun onNombreChange(valor: String) {
         _estado.update {
@@ -151,7 +178,7 @@ class OportunidadViewModel(app : Application) : AndroidViewModel(app) {
         val x = _estado.value
         val prioridad = x.prioridad ?: return
         val potencialComercial = x.potencialComercial ?: return
-        viewModelScope.launch {
+        llamar {
             val oportunidad = OportunidadEntity(
                 id = x.id,
                 nombreOportunidad = x.nombreOportunidad.trim(),
@@ -168,7 +195,6 @@ class OportunidadViewModel(app : Application) : AndroidViewModel(app) {
                 contacto = x.contacto.trim(),
                 publicoEsperado = x.publicoEsperado.trim(),
                 responsable = x.responsable
-
             )
 
             if (x.id == 0L) {
@@ -205,46 +231,37 @@ class OportunidadViewModel(app : Application) : AndroidViewModel(app) {
         }
     }
 
+
     // Elimina una oportunidad
     fun eliminar(oportunidad: OportunidadEntity) {
-        viewModelScope.launch {
-            repository.eliminar(oportunidad)
-        }
-    }
-    //Cambiar estado
-    fun cambiarEstado(oportunidad: OportunidadEntity, nuevo: EstadoOportunidad) {
-        viewModelScope.launch {
-            repository.actualizar(oportunidad.copy(estado = nuevo))
-        }
-    }
-    //Guardar resultado
-    fun guardarResultado(oportunidad: OportunidadEntity, resultado: String) {
-        viewModelScope.launch {
-            repository.actualizar(oportunidad.copy(observaciones = resultado))
-        }
+        llamar { repository.eliminar(oportunidad) }
     }
 
-    //Cambiar oportunidad
+    fun cambiarEstado(oportunidad: OportunidadEntity, nuevo: EstadoOportunidad) {
+        llamar { repository.actualizar(oportunidad.copy(estado = nuevo)) }
+    }
+
+    fun guardarResultado(oportunidad: OportunidadEntity, resultado: String) {
+        llamar { repository.actualizar(oportunidad.copy(observaciones = resultado)) }
+    }
+
     fun cambiarPrioridad(oportunidad: OportunidadEntity, nueva: Prioridad) {
-        viewModelScope.launch {
-            repository.actualizar(oportunidad.copy(prioridad = nueva))
-        }
+        llamar { repository.actualizar(oportunidad.copy(prioridad = nueva)) }
     }
 
     fun reasignar(oportunidad: OportunidadEntity, nuevo: String) {
-        viewModelScope.launch {
-            repository.actualizar(oportunidad.copy(responsable = nuevo))
-        }
+        llamar { repository.actualizar(oportunidad.copy(responsable = nuevo)) }
     }
 
     // Guarda directamente una oportunidad leída desde un código QR
     fun guardarDesdeQr(oportunidad: OportunidadEntity, onListo: () -> Unit) {
-        viewModelScope.launch {
+        llamar {
             repository.insertar(oportunidad)
             onListo()
         }
-
     }
+
+
     fun onEstadoChange(valor: EstadoOportunidad) {
         _estado.update { it.copy(estado = valor) }
     }
@@ -258,6 +275,18 @@ class OportunidadViewModel(app : Application) : AndroidViewModel(app) {
 
     fun onPublicoChange(valor: String) { _estado.update { it.copy(publicoEsperado = valor) } }
 
+    // Sugiere una prioridad según el tipo y el público esperado (null si falta el número)
+    fun prioridadSugerida(e: OportunidadUiState): Prioridad? {
+        val publico = e.publicoEsperado.trim().toIntOrNull() ?: return null
+        return TipoOportunidad.desde(e.tipo).prioridadSugerida(publico)
+    }
+
+
     //Historial
     fun historial(id: Long) = repository.historial(id)
+}
+
+private fun crearRepositorio(app: Application): OportunidadRepository {
+    val db = OportunidadDatabase.getDatabase(app)
+    return OportunidadRepository(db.oportunidadDao(), db.historialDao())
 }

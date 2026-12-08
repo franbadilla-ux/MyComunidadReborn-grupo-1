@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
+import androidx.room.OnConflictStrategy
 
 @Dao
 interface OportunidadDao {
@@ -15,6 +16,12 @@ interface OportunidadDao {
 
     @Query("SELECT * FROM oportinidades")
     fun getAll() : Flow<List<OportunidadEntity?>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun guardarTodas(lista: List<OportunidadEntity>)
+
+    @Query("DELETE FROM oportinidades WHERE id NOT IN (:ids)")
+    suspend fun borrarQueNoEstan(ids: List<Long>)
 
     @Update
     suspend fun actualizar(oportunidad : OportunidadEntity)

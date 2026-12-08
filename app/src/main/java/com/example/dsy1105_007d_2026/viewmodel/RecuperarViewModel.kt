@@ -9,8 +9,11 @@ import com.example.dsy1105_007d_2026.data.remote.ApiClient
 import com.example.dsy1105_007d_2026.data.remote.RecuperarRequest
 import com.example.dsy1105_007d_2026.data.remote.mensajeApi
 import kotlinx.coroutines.launch
+import com.example.dsy1105_007d_2026.data.remote.UsuariosApi
 
-class RecuperarViewModel : ViewModel() {
+class RecuperarViewModel(
+    private val api: UsuariosApi = ApiClient.usuarios
+) : ViewModel() {
 
     var correo by mutableStateOf("")
         private set
@@ -35,7 +38,7 @@ class RecuperarViewModel : ViewModel() {
         cargando = true
         viewModelScope.launch {
             try {
-                val r = ApiClient.usuarios.recuperar(RecuperarRequest(correo.trim()))
+                val r = api.recuperar(RecuperarRequest(correo.trim()))
                 resultado = "Tu clave temporal es: ${r.claveTemporal}"
             } catch (e: Exception) {
                 error = e.mensajeApi()

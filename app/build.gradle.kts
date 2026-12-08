@@ -70,6 +70,8 @@ dependencies {
     // ML Kit Barcode Scanning
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
 
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+
 
 
     // Dependencias para la navegacion con Jetpack Compose

@@ -4,43 +4,92 @@ import com.example.dsy1105_007d_2026.data.local.HistorialDao
 import com.example.dsy1105_007d_2026.data.local.HistorialEntity
 import com.example.dsy1105_007d_2026.data.local.OportunidadDao
 import com.example.dsy1105_007d_2026.data.local.OportunidadEntity
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.example.dsy1105_007d_2026.data.remote.ApiClient
+import com.example.dsy1105_007d_2026.data.remote.OportunidadDto
+import com.example.dsy1105_007d_2026.data.remote.OportunidadesApi
+import com.example.dsy1105_007d_2026.data.remote.Sesion
 
+// El servidor (microservicio) es la fuente de verdad. Room guarda una copia local.
 class OportunidadRepository(
     private val dao: OportunidadDao,
-    private val historialDao: HistorialDao
+    private val historialDao: HistorialDao,
+    private val api: OportunidadesApi = ApiClient.oportunidades
 ) {
 
+    // Las pantallas leen de Room (copia local)
     val oportunidades = dao.getAll()
 
     fun historial(id: Long) = historialDao.getPorOportunidad(id)
 
-    private suspend fun registrar(id: Long, texto: String) {
-        val fecha = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date())
-        historialDao.insertar(HistorialEntity(oportunidadId = id, descripcion = texto, fecha = fecha))
+    private fun usuario() = Sesion.usuario?.usuario ?: "sistema"
+
+    // Baja la lista del servidor y actualiza la copia local
+    suspend fun refrescar() {
+        val lista = api.listar().map { it.aEntity() }
+        dao.guardarTodas(lista)
+        dao.borrarQueNoEstan(lista.map { it.id })
+    }
+
+    // Baja el historial de una oportunidad
+    suspend fun refrescarHistorial(id: Long) {
+        val lista = api.historial(id).map {
+            HistorialEntity(it.id, it.oportunidadId, it.descripcion, it.fecha)
+        }
+        historialDao.insertarTodos(lista)
+        historialDao.borrarQueNoEstan(id, lista.map { it.id })
     }
 
     suspend fun insertar(oportunidad: OportunidadEntity) {
-        registrar(dao.insertar(oportunidad), "Oportunidad creada")
+        api.crear(oportunidad.aDto(), usuario())
+        refrescar()
     }
 
+    // El servidor compara lo anterior con lo nuevo y anota el historial
     suspend fun actualizar(nueva: OportunidadEntity) {
-        val anterior = dao.obtenerPorId(nueva.id) ?: return
-        dao.actualizar(nueva)
-
-        if (anterior.estado != nueva.estado)
-            registrar(nueva.id, "Estado: ${anterior.estado} → ${nueva.estado}")
-        if (anterior.prioridad != nueva.prioridad)
-            registrar(nueva.id, "Prioridad: ${anterior.prioridad} → ${nueva.prioridad}")
-        if (anterior.observaciones != nueva.observaciones)
-            registrar(nueva.id, "Resultado / observaciones actualizados")
-        if (anterior.responsable != nueva.responsable)
-            registrar(nueva.id, "Responsable: ${anterior.responsable.ifBlank { "Sin asignar" }} → ${nueva.responsable}")
+        api.actualizar(nueva.id, nueva.aDto(), usuario())
+        refrescar()
     }
 
-    suspend fun eliminar(oportunidad: OportunidadEntity) = dao.eliminar(oportunidad)
+    suspend fun eliminar(oportunidad: OportunidadEntity) {
+        api.eliminar(oportunidad.id)
+        refrescar()
+    }
 
     suspend fun obtenerPorId(id: Long) = dao.obtenerPorId(id)
 }
+
+private fun OportunidadEntity.aDto() = OportunidadDto(
+    id = id,
+    nombreOportunidad = nombreOportunidad,
+    tipo = tipo,
+    descripcion = descripcion,
+    fuenteDeDescripcion = fuente_de_descripcion,
+    prioridad = prioridad,
+    potencialComercial = potencialComercial,
+    observaciones = observaciones,
+    estado = estado,
+    fecha = fecha,
+    comuna = comuna,
+    organizacion = organizacion,
+    contacto = contacto,
+    publicoEsperado = publicoEsperado,
+    responsable = responsable
+)
+
+private fun OportunidadDto.aEntity() = OportunidadEntity(
+    id = id,
+    nombreOportunidad = nombreOportunidad,
+    tipo = tipo,
+    descripcion = descripcion,
+    fuente_de_descripcion = fuenteDeDescripcion,
+    prioridad = prioridad,
+    potencialComercial = potencialComercial,
+    observaciones = observaciones,
+    estado = estado,
+    fecha = fecha,
+    comuna = comuna,
+    organizacion = organizacion,
+    contacto = contacto,
+    publicoEsperado = publicoEsperado,
+    responsable = responsable
+)

@@ -15,13 +15,15 @@ import kotlinx.coroutines.launch
 import com.example.dsy1105_007d_2026.data.remote.ApiClient
 import com.example.dsy1105_007d_2026.data.remote.RegistroRequest
 import com.example.dsy1105_007d_2026.data.remote.mensajeApi
+import com.example.dsy1105_007d_2026.data.remote.UsuariosApi
 
 
 // Agregar
-class UsuarioViewModel(app: Application) : AndroidViewModel(app) {
+class UsuarioViewModel(
+    private val api: UsuariosApi = ApiClient.usuarios
+) : ViewModel() {
 
-    // Agregar
-    private val dao = UsuarioDatabase.getDatabase(app).usuarioDao()
+
 
 
 
@@ -111,7 +113,7 @@ class UsuarioViewModel(app: Application) : AndroidViewModel(app) {
         _estado.update { it.copy(cargando = true, errorServidor = null) }
         viewModelScope.launch {
             try {
-                ApiClient.usuarios.registro(
+                api.registro(
                     RegistroRequest(a.usuario.trim(), a.nombre.trim(), a.correo.trim(), a.clave)
                 )
                 _estado.value = UsuarioUiState()   // limpia el formulario

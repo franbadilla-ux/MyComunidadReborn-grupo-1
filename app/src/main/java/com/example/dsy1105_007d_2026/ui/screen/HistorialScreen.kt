@@ -17,9 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dsy1105_007d_2026.viewmodel.OportunidadViewModel
+import androidx.compose.runtime.LaunchedEffect
 
 @Composable
 fun HistorialScreen(id: Long, viewModel: OportunidadViewModel = viewModel()) {
+    LaunchedEffect(id) { viewModel.cargarHistorial(id) }
+
     val historial by remember(id) { viewModel.historial(id) }
         .collectAsState(initial = emptyList())
 

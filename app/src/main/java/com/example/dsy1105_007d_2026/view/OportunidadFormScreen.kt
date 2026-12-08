@@ -28,12 +28,45 @@ import androidx.compose.ui.unit.dp
 import com.example.dsy1105_007d_2026.data.model.EstadoOportunidad
 import com.example.dsy1105_007d_2026.data.model.PotencialComercial
 import com.example.dsy1105_007d_2026.data.model.Prioridad
+import android.Manifest
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.example.dsy1105_007d_2026.utils.UbicacionHelper
+import kotlinx.coroutines.launch
 
 @Composable
 fun OportunidadFormScreen(navController: NavController,
                           viewModel: OportunidadViewModel = viewModel(),
                           oportunidadId: Long? = null){
     val estado by viewModel.estado.collectAsState()
+
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var buscando by remember { mutableStateOf(false) }
+
+    fun buscarComuna() {
+        scope.launch {
+            buscando = true
+            val comuna = UbicacionHelper.obtenerComuna(context)
+            buscando = false
+            if (comuna != null) viewModel.onComunaChange(comuna)
+            else Toast.makeText(context, "No se pudo obtener la ubicación", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val permisoLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { resultado ->
+        if (resultado.values.any { it }) buscarComuna()
+        else Toast.makeText(context, "Permiso de ubicación denegado", Toast.LENGTH_SHORT).show()
+    }
 
     LaunchedEffect(oportunidadId) {
         if (oportunidadId != null) {
@@ -73,8 +106,8 @@ fun OportunidadFormScreen(navController: NavController,
             value = estado.tipo,
             onValueChange = viewModel::onTipoChange,
             label = {Text("Tipo de oportunidad")},
-            isError = estado.errores.errorDescripcion != null,
-            supportingText = { estado.errores.errorDescripcion?.let { Text(it) } },
+            isError = estado.errores.errorTipo != null,
+            supportingText = { estado.errores.errorTipo?.let { Text(it) } },
             modifier = Modifier.fillMaxWidth()
         )
         //descripción
@@ -111,6 +144,21 @@ fun OportunidadFormScreen(navController: NavController,
             label = { Text("Comuna") },
             modifier = Modifier.fillMaxWidth()
         )
+
+        Button(
+            onClick = {
+                if (UbicacionHelper.tienePermiso(context)) buscarComuna()
+                else permisoLauncher.launch(
+                    arrayOf(
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                    )
+                )
+            },
+            enabled = !buscando
+        ) {
+            Text(if (buscando) "Buscando ubicación..." else "Usar mi ubicación")
+        }
         //Organizacion
         OutlinedTextField(
             value = estado.organizacion,
@@ -132,6 +180,15 @@ fun OportunidadFormScreen(navController: NavController,
             label = { Text("Público esperado") },
             modifier = Modifier.fillMaxWidth()
         )
+
+        viewModel.prioridadSugerida(estado)?.let { sugerida ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Prioridad sugerida: ${sugerida.name}")
+                TextButton(onClick = { viewModel.onPrioridadChange(sugerida) }) {
+                    Text("Aplicar")
+                }
+            }
+        }
 
         //prioridad
 

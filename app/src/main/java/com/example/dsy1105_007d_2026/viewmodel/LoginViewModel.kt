@@ -9,6 +9,8 @@ import com.example.dsy1105_007d_2026.data.repository.AuthRepository
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
+import com.example.dsy1105_007d_2026.data.remote.Sesion
+import com.example.dsy1105_007d_2026.domain.AppException
 
 class LoginViewModel (
     private val repo: AuthRepository= AuthRepository()
@@ -33,11 +35,10 @@ class LoginViewModel (
             try {
                 val usuario = repo.login(uiState.username.trim(), uiState.password)
                 uiState = uiState.copy(isLoading = false)
+                Sesion.usuario = usuario
                 onSucess(usuario.rol.lowercase())   // admin, ejecutivo, supervisor, coordinador
-            } catch (e: HttpException) {
-                uiState = uiState.copy(isLoading = false, error = "Usuario o contraseña incorrectos")
-            } catch (e: Exception) {
-                uiState = uiState.copy(isLoading = false, error = "No se pudo conectar con el servidor")
+            } catch (e: AppException) {
+                uiState = uiState.copy(isLoading = false, error = e.message)
             }
         }
     }
