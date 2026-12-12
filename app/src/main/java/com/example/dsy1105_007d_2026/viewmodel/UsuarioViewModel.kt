@@ -81,7 +81,10 @@ class UsuarioViewModel(
     // Actualiza checkbox de aceptación
     fun onAceptarTerminosChange(valor: Boolean) {
         _estado.update {
-            it.copy(aceptaTerminos = valor)
+            it.copy(
+                aceptaTerminos = valor,
+                errores = it.errores.copy(terminos = null)
+            )
         }
     }
 

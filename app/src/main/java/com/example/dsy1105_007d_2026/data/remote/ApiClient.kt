@@ -105,7 +105,7 @@ interface OportunidadesApi {
 
 object ApiClient {
     // Celular real: la IP de tu PC. Emulador: "10.0.2.2"
-    private const val IP = "192.168.1.16"
+    private const val IP = "192.168.0.17"
 
     private fun retrofit(puerto: Int) = Retrofit.Builder()
         .baseUrl("http://$IP:$puerto/")

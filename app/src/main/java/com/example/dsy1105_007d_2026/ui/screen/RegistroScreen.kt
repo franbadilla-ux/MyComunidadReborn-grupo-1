@@ -8,8 +8,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -22,8 +27,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.dsy1105_007d_2026.viewmodel.UsuarioViewModel
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 
 @Composable
 fun RegistroScreen(
@@ -46,6 +49,7 @@ fun RegistroScreen(
             label = { Text("Usuario") },
             singleLine = true,
             isError = estado.errores.usuario != null,
+            trailingIcon = { IconoError(estado.errores.usuario != null) },
             supportingText = {
                 estado.errores.usuario?.let {
                     Text(text = it, color = MaterialTheme.colorScheme.error)
@@ -60,12 +64,10 @@ fun RegistroScreen(
             onValueChange = viewModel::onNombreChange,
             label = { Text("Nombre") },
             isError = estado.errores.nombre != null,
+            trailingIcon = { IconoError(estado.errores.nombre != null) },
             supportingText = {
                 estado.errores.nombre?.let {
-                    Text(
-                        text = it,
-                        color = MaterialTheme.colorScheme.error
-                    )
+                    Text(text = it, color = MaterialTheme.colorScheme.error)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -77,12 +79,10 @@ fun RegistroScreen(
             onValueChange = viewModel::onCorreoChange,
             label = { Text("Correo electrónico") },
             isError = estado.errores.correo != null,
+            trailingIcon = { IconoError(estado.errores.correo != null) },
             supportingText = {
                 estado.errores.correo?.let {
-                    Text(
-                        text = it,
-                        color = MaterialTheme.colorScheme.error
-                    )
+                    Text(text = it, color = MaterialTheme.colorScheme.error)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -95,12 +95,10 @@ fun RegistroScreen(
             label = { Text("Contraseña") },
             visualTransformation = PasswordVisualTransformation(),
             isError = estado.errores.clave != null,
+            trailingIcon = { IconoError(estado.errores.clave != null) },
             supportingText = {
                 estado.errores.clave?.let {
-                    Text(
-                        text = it,
-                        color = MaterialTheme.colorScheme.error
-                    )
+                    Text(text = it, color = MaterialTheme.colorScheme.error)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -112,12 +110,10 @@ fun RegistroScreen(
             onValueChange = viewModel::onDireccionChange,
             label = { Text("Dirección") },
             isError = estado.errores.direccion != null,
+            trailingIcon = { IconoError(estado.errores.direccion != null) },
             supportingText = {
                 estado.errores.direccion?.let {
-                    Text(
-                        text = it,
-                        color = MaterialTheme.colorScheme.error
-                    )
+                    Text(text = it, color = MaterialTheme.colorScheme.error)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -136,12 +132,19 @@ fun RegistroScreen(
         }
 
         estado.errores.terminos?.let {
-            Text(it, color = MaterialTheme.colorScheme.error)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconoError(true)
+                Spacer(Modifier.width(8.dp))
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
         }
         estado.errorServidor?.let {
-            Text(it, color = MaterialTheme.colorScheme.error)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconoError(true)
+                Spacer(Modifier.width(8.dp))
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
         }
-
 
         // Botón: enviar
         Button(
@@ -151,5 +154,16 @@ fun RegistroScreen(
         ) {
             Text(if (estado.cargando) "Registrando..." else "Registrar")
         }
+    }
+}
+
+@Composable
+fun IconoError(hayError: Boolean) {
+    if (hayError) {
+        Icon(
+            Icons.Default.Warning,
+            contentDescription = "Error",
+            tint = MaterialTheme.colorScheme.error
+        )
     }
 }

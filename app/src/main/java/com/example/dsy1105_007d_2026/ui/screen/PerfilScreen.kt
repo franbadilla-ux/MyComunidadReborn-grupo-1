@@ -2,9 +2,12 @@ package com.example.dsy1105_007d_2026.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -12,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -41,6 +45,7 @@ fun PerfilScreen(
             label = { Text("Nombre") },
             singleLine = true,
             isError = vm.errorNombre != null,
+            trailingIcon = { IconoError(vm.errorNombre != null) },
             supportingText = { vm.errorNombre?.let { Text(it, color = MaterialTheme.colorScheme.error) } },
             modifier = Modifier.fillMaxWidth()
         )
@@ -51,6 +56,7 @@ fun PerfilScreen(
             label = { Text("Correo electrónico") },
             singleLine = true,
             isError = vm.errorCorreo != null,
+            trailingIcon = { IconoError(vm.errorCorreo != null) },
             supportingText = { vm.errorCorreo?.let { Text(it, color = MaterialTheme.colorScheme.error) } },
             modifier = Modifier.fillMaxWidth()
         )
@@ -62,11 +68,18 @@ fun PerfilScreen(
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             isError = vm.errorClave != null,
+            trailingIcon = { IconoError(vm.errorClave != null) },
             supportingText = { vm.errorClave?.let { Text(it, color = MaterialTheme.colorScheme.error) } },
             modifier = Modifier.fillMaxWidth()
         )
 
-        vm.errorServidor?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        vm.errorServidor?.let {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconoError(true)
+                Spacer(Modifier.width(8.dp))
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
+        }
         vm.mensaje?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
 
         Button(

@@ -40,6 +40,7 @@ fun RecuperarScreen(
             label = { Text("Correo electrónico") },
             singleLine = true,
             isError = vm.error != null,
+            trailingIcon = { IconoError(vm.error != null) },
             supportingText = {
                 vm.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             },
@@ -63,4 +64,4 @@ fun RecuperarScreen(
             Text("Volver al login")
         }
     }
-}
+    }

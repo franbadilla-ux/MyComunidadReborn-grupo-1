@@ -1,13 +1,19 @@
 package com.example.dsy1105_007d_2026.view
 
+import android.Manifest
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -15,30 +21,27 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavController
-import com.example.dsy1105_007d_2026.viewmodel.OportunidadViewModel
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.example.dsy1105_007d_2026.data.model.EstadoOportunidad
-import com.example.dsy1105_007d_2026.data.model.PotencialComercial
-import com.example.dsy1105_007d_2026.data.model.Prioridad
-import android.Manifest
-import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import com.example.dsy1105_007d_2026.data.model.EstadoOportunidad
+import com.example.dsy1105_007d_2026.data.model.PotencialComercial
+import com.example.dsy1105_007d_2026.data.model.Prioridad
+import com.example.dsy1105_007d_2026.ui.screen.IconoError
 import com.example.dsy1105_007d_2026.utils.UbicacionHelper
+import com.example.dsy1105_007d_2026.viewmodel.OportunidadViewModel
 import kotlinx.coroutines.launch
 
 @Composable
@@ -93,6 +96,7 @@ fun OportunidadFormScreen(navController: NavController,
             onValueChange = viewModel::onNombreChange,
             label = { Text("Nombre Oportunidad") },
             isError = estado.errores.errorNombre != null,
+            trailingIcon = { IconoError(estado.errores.errorNombre != null) },
             supportingText = {
                 estado.errores.errorNombre?.let {
                     Text(it)
@@ -107,6 +111,7 @@ fun OportunidadFormScreen(navController: NavController,
             onValueChange = viewModel::onTipoChange,
             label = {Text("Tipo de oportunidad")},
             isError = estado.errores.errorTipo != null,
+            trailingIcon = { IconoError(estado.errores.errorTipo != null) },
             supportingText = { estado.errores.errorTipo?.let { Text(it) } },
             modifier = Modifier.fillMaxWidth()
         )
@@ -116,16 +121,18 @@ fun OportunidadFormScreen(navController: NavController,
             onValueChange = viewModel::onDescripcionChange,
             label = {Text("Descripción oportunidad")},
             isError = estado.errores.errorDescripcion != null,
+            trailingIcon = { IconoError(estado.errores.errorDescripcion != null) },
             supportingText = { estado.errores.errorDescripcion?.let { Text(it) } },
             modifier = Modifier.fillMaxWidth(),
 
-        )
+            )
         //Fuente de información
         OutlinedTextField(
             value = estado.fuente_de_descripcion,
             onValueChange = viewModel::onFuenteInfoChange,
             label = {Text("Fuente de la descripción")},
             isError = estado.errores.errorFuenteInformacion != null,
+            trailingIcon = { IconoError(estado.errores.errorFuenteInformacion != null) },
             supportingText = { estado.errores.errorFuenteInformacion?.let { Text(it) } },
             modifier = Modifier.fillMaxWidth()
         )
@@ -209,7 +216,11 @@ fun OportunidadFormScreen(navController: NavController,
             }
         }
         estado.errores.errorPrioridad?.let {
-            Text(it, color = MaterialTheme.colorScheme.error)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconoError(true)
+                Spacer(Modifier.width(8.dp))
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
         }
 
 
@@ -233,7 +244,11 @@ fun OportunidadFormScreen(navController: NavController,
             }
         }
         estado.errores.errorPotencialComercial?.let {
-            Text(it, color = MaterialTheme.colorScheme.error)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconoError(true)
+                Spacer(Modifier.width(8.dp))
+                Text(it, color = MaterialTheme.colorScheme.error)
+            }
         }
 
         //observaciones
@@ -274,12 +289,6 @@ fun OportunidadFormScreen(navController: NavController,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(if (oportunidadId == null) "Guardar oportunidad" else "Guardar cambios")
-
-
-            //fin Oportunidad
         }
-
-
-
     }
 }

@@ -92,8 +92,7 @@ fun DrawerMenu(
                     )
                 }
             }// fin ejecutivo
-
-            if (perfil == "supervisor" || perfil == "admin") {
+            if (perfil == "supervisor" || perfil == "admin" || perfil == "coordinador") {
                 item {
                     NavigationDrawerItem(
                         label = { Text("Lista Oportunidades") },
@@ -110,20 +109,22 @@ fun DrawerMenu(
                     )
                 }
 
-                item {
-                    NavigationDrawerItem(
-                        label = { Text("Supervisión") },
-                        selected = false,
-                        onClick = {
-                            navController.navigate("supervision")
-                        },
-                        icon = {
-                            Icon(
-                                Icons.Default.Add,
-                                contentDescription = "Supervisión"
-                            )
-                        }
-                    )
+                if (perfil != "coordinador") {
+                    item {
+                        NavigationDrawerItem(
+                            label = { Text("Supervisión") },
+                            selected = false,
+                            onClick = {
+                                navController.navigate("supervision")
+                            },
+                            icon = {
+                                Icon(
+                                    Icons.Default.Add,
+                                    contentDescription = "Supervisión"
+                                )
+                            }
+                        )
+                    }
                 }
             }// fin supervisor
 

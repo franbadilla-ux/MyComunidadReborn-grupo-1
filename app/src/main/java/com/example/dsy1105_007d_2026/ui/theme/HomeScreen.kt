@@ -42,6 +42,10 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.dsy1105_007d_2026.R
 import com.example.dsy1105_007d_2026.viewmodel.LoginViewModel
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.Icon
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -146,11 +150,18 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(66.dp))
 
                 OutlinedTextField(
-                    value=state.username,
+                    value = state.username,
                     onValueChange = vm::onUsernameChange,
-                    label = {Text("Usuario")},
+                    label = { Text("Usuario") },
                     singleLine = true,
-                    modifier= Modifier.fillMaxWidth(0.95f)
+                    isError = state.error != null,
+                    trailingIcon = {
+                        if (state.error != null) {
+                            Icon(Icons.Default.Warning, contentDescription = "Error",
+                                tint = MaterialTheme.colorScheme.error)
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(0.95f)
                 )
 
 
@@ -159,6 +170,7 @@ fun HomeScreen(
                     onValueChange = vm::onPaswwordChange,
                     label={Text("Contraseña")},
                     singleLine = true,
+                    isError = state.error != null,
 
                     visualTransformation = if(showPass)
                         VisualTransformation.None else PasswordVisualTransformation(),
@@ -172,14 +184,17 @@ fun HomeScreen(
 
                 )//fin Pass
 
-                if(state.error != null){
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        text=state.error ?: "",
-                        color=MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold
-                    )
-
+                if (state.error != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Warning, contentDescription = "Error",
+                            tint = MaterialTheme.colorScheme.error)
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = state.error ?: "",
+                            color = MaterialTheme.colorScheme.error,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }//fin state
 
 
