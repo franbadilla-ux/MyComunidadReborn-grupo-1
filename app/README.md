@@ -1,120 +1,132 @@
-¿Puedes humanizar todo esto de ReadMe para Android Studio, por favor?
-("¿Podrias ayudarme a dar un resumen para README para Android Studio?\
-(Aqui tienes tanto el codigo como el archivo, solamente es para el github de "OSO")\
-(Link: [https://github.com/franbadilla-ux/MyComunidadReborn-grupo-1.git](https://github.com/franbadilla-ux/MyComunidadReborn-grupo-1.git))")
-("Aqui tienes todo lo que me dijiste de ReadMe":
+# Comunidad – Gestión móvil de oportunidades y activaciones corporativas
 
-"
+Proyecto del **Caso 007D** · Asignatura **DSY1105 – Desarrollo de Aplicaciones Móviles** · Duoc UC
 
-# MyComunidadReborn - Grupo 1
-
-## Descripción del proyecto
-
-**MyComunidadReborn** es una aplicación móvil desarrollada en Android Studio como parte de la asignatura DSY1105-007D-2026.
-
-
-
-El proyecto tiene como finalidad facilitar la gestión de oportunidades, propuestas comerciales y actividades mediante una aplicación móvil que permite registrar información, consultar oportunidades, realizar seguimientos y supervisar sus respectivos estados y prioridades.
-
-
-
-La aplicación incorpora diferentes funcionalidades para organizar la información y facilitar su administración desde una interfaz desarrollada con Jetpack Compose.
-
-## Funcionalidades principales
-
-- **Inicio de sesión:** permite ingresar a la aplicación mediante una pantalla de autenticación.
-- **Registro de usuarios:** permite registrar usuarios mediante un formulario con nombre, correo electrónico, contraseña y dirección.
-- **Registro de oportunidades:** permite ingresar nuevas oportunidades con información como nombre, tipo, descripción, fecha, comuna, organización, contacto y público esperado.
-- **Lista de oportunidades:** permite consultar las oportunidades registradas y revisar sus principales características.
-- **Gestión de propuestas:** permite actualizar los estados de las oportunidades, incluyendo contacto realizado, propuesta enviada, confirmada y descartada.
-- **Gestión de activaciones:** permite consultar participaciones confirmadas y registrar resultados de activaciones.
-- **Supervisión:** permite revisar las oportunidades, modificar sus prioridades y reasignar responsables.
-- **Historial de cambios:** incorpora una pantalla destinada a consultar los registros de cambios.
-- **Lector de códigos QR:** permite escanear códigos QR mediante la cámara del dispositivo y reconocer información asociada a oportunidades.
-- **Gestión de productos:** incorpora un formulario para registrar información de productos.
-
-## Tecnologías utilizadas
-
-El desarrollo de la aplicación utiliza las siguientes tecnologías:
-
-- **Android Studio:** entorno de desarrollo integrado (IDE).
-- **Kotlin:** lenguaje de programación utilizado para implementar la aplicación.
-- **Jetpack Compose:** herramienta para construir las interfaces de usuario.
-- **Material Design 3:** componentes visuales y diseño de la interfaz.
-- **Navigation Compose:** navegación entre las diferentes pantallas.
-- **Room Database:** almacenamiento y gestión de información mediante una base de datos local.
-- **KSP (Kotlin Symbol Processing):** procesamiento de anotaciones utilizado para generar los componentes de Room.
-- **CameraX:** integración y administración de la cámara del dispositivo.
-- **Google ML Kit:** reconocimiento y lectura de códigos de barras y QR.
-- **ZXing:** biblioteca utilizada para trabajar con códigos QR.
-
-## Estructura del proyecto
-
-La aplicación está organizada mediante diferentes paquetes para facilitar el mantenimiento y la administración del código.
-```
-app/
- └── src/main/
-     ├── java/com/example/dsy1105_007d_2026/
-     │   ├── data/
-     │   │   ├── local/
-     │   │   ├── model/
-     │   │   └── repository/
-     │   ├── navigation/
-     │   ├── ui/
-     │   │   ├── home/
-     │   │   ├── qr/
-     │   │   ├── screen/
-     │   │   └── theme/
-     │   ├── utils/
-     │   ├── view/
-     │   ├── viewmodel/
-     │   └── MainActivity.kt
-     └── AndroidManifest.xml
-```
-
-### Descripción de los paquetes
-
-- **data:** contiene las entidades, modelos, DAO, bases de datos y repositorios.
-- **navigation:** administra la navegación entre las pantallas.
-- **ui:** contiene las interfaces principales y los elementos visuales de la aplicación.
-- **utils:** incluye herramientas auxiliares para permisos, contraseñas y procesamiento de códigos QR.
-- **view:** contiene formularios, listas, menús y pantallas de interacción.
-- **viewmodel:** administra los estados y la lógica de interacción entre las interfaces y los datos.
-
-## Requisitos para ejecutar el proyecto
-
-- Android Studio.
-- JDK 17 o compatible con la configuración de Gradle del proyecto.
-- Android SDK 36.
-- Gradle 8.13.
-- Un emulador Android o dispositivo físico compatible.
-- Conexión a Internet para descargar las dependencias durante la primera sincronización.
-
-## Instalación y ejecución
-
-1. Descargar o clonar el repositorio desde GitHub.
-2. Abrir el proyecto en Android Studio.
-3. Esperar a que Gradle sincronice las dependencias.
-4. Seleccionar un emulador Android o conectar un dispositivo físico.
-5. Ejecutar la aplicación utilizando el botón **Run**.
-
-Para utilizar el lector QR, se debe conceder el permiso de acceso a la cámara cuando la aplicación lo solicite.
-
-## Repositorio
-
-GitHub: [https://github.com/franbadilla-ux/MyComunidadReborn-grupo-1.git](https://github.com/franbadilla-ux/MyComunidadReborn-grupo-1.git)
-
-
-
-**Rama de trabajo:** oso
-
-## Información académica
-
-**Asignatura:** DSY1105-007D-2026\
-**Proyecto:** MyComunidadReborn - Grupo 1\
-**Plataforma:** Android Studio\
-**Lenguaje:** Kotlin
+**Integrantes (Equipo N° __):**
+- Nombre Apellido 1
+- Nombre Apellido 2
 
 ---
 
-*Proyecto académico desarrollado para implementar y demostrar funcionalidades de gestión mediante una aplicación móvil Android.*")S
+## 1. ¿Qué hace la app?
+
+App Android para registrar y gestionar oportunidades comerciales y activaciones corporativas (ferias, conciertos, activaciones de marca). Cada usuario entra con un rol y ve solo lo que le corresponde.
+
+| Rol | Qué puede hacer |
+|---|---|
+| **Admin** | Todo |
+| **Ejecutivo** | Registrar oportunidades, gestiones y propuestas, actividades |
+| **Supervisor** | Lista de oportunidades, supervisión (estado, prioridad, reasignar, historial) |
+| **Coordinador** | Lista de oportunidades y gestión de actividades |
+
+Todos los roles pueden ver y editar su perfil y consultar los feriados de Chile.
+
+Funciones principales: login, registro, recuperar contraseña, modificar perfil, CRUD de oportunidades, historial de cambios, búsqueda y filtros, escaneo de QR, ubicación por GPS, prioridad sugerida según el tipo de oportunidad, validaciones con íconos de error y animaciones de navegación.
+
+## 2. Usuarios de prueba
+
+| Usuario | Clave | Rol |
+|---|---|---|
+| admin | 123 | ADMIN |
+| ejecutivo | 2662 | EJECUTIVO |
+| supervisor | 6226 | SUPERVISOR |
+| coordinador | 7337 | COORDINADOR |
+
+Un registro nuevo siempre crea un usuario con rol EJECUTIVO.
+
+## 3. Arquitectura
+
+**App Android** (Kotlin + Jetpack Compose, patrón **MVVM**):
+
+```
+app/src/main/java/com/example/dsy1105_007d_2026/
+├── data/
+│   ├── local/        Room: base local (caché de oportunidades e historial)
+│   ├── model/        Enums y entidades
+│   ├── remote/       Retrofit: ApiClient, DTOs, Sesion
+│   └── repository/   AuthRepository, OportunidadRepository
+├── domain/           TipoOportunidad (sealed class), AppException (jerarquía de errores)
+├── navigation/       AppNavigation (rutas y animaciones)
+├── ui/ y view/       Pantallas Compose
+├── utils/            Ayudantes de cámara y ubicación
+└── viewmodel/        ViewModels (estado de cada pantalla)
+```
+
+**Backend:** dos microservicios independientes en Spring Boot (Kotlin) con base H2.
+
+| Servicio | Puerto | Responsabilidad |
+|---|---|---|
+| `usuarios-service` | 8081 | Registro, login, recuperación, perfil, roles |
+| `oportunidades-service` | 8082 | CRUD de oportunidades e historial de cambios |
+
+El servidor es la fuente de datos. Room guarda una copia local de las oportunidades y el historial para poder consultarlos sin conexión.
+
+### Programación orientada a objetos
+- `TipoOportunidad`: clase sellada (Feria, Concierto, Activación, Otro) con polimorfismo en `prioridadSugerida`.
+- `AppException`: jerarquía de errores (credenciales inválidas, sin conexión, error de servidor) traducidos desde Retrofit.
+
+## 4. Recursos nativos del dispositivo
+1. **Cámara + escáner QR** (CameraX + ML Kit): registrar una oportunidad escaneando un código.
+2. **GPS / ubicación** (Play Services Location + Geocoder): botón «Usar mi ubicación» que rellena la comuna.
+
+## 5. API externa
+Feriados públicos de Chile (Nager.Date):
+
+`GET https://date.nager.at/api/v3/PublicHolidays/{año}/CL`
+
+Se muestra en la pantalla «Feriados de Chile» del menú.
+
+## 6. Almacenamiento
+- **Local (Room):** caché de oportunidades e historial. Permite ver los datos sin conexión.
+- **Remoto (microservicios + H2):** usuarios, claves (con BCrypt) y oportunidades. Es la fuente de verdad y permite que varios usuarios y dispositivos compartan los mismos datos.
+
+## 7. Cómo ejecutar
+
+### 7.1 Backend
+Requisitos: JDK 17 y Maven (o abrir en IntelliJ).
+
+```
+cd backend/usuarios-service
+mvn spring-boot:run
+
+cd backend/oportunidades-service
+mvn spring-boot:run
+```
+Cada servicio se ejecuta en su propia terminal. Para empezar con datos limpios, detén el servicio y borra su carpeta `data`.
+
+### 7.2 App
+1. Abrir el proyecto en Android Studio y esperar el *Gradle Sync*.
+2. En `data/remote/ApiClient.kt`, cambiar la constante `IP`:
+    - **Emulador:** `10.0.2.2`
+    - **Celular físico:** la IPv4 del PC (`ipconfig`, adaptador Wi-Fi), con el celular y el PC en la misma red.
+3. Ejecutar en el emulador o en el celular.
+
+Si el celular no conecta, permitir los puertos en el firewall de Windows (red privada):
+```
+netsh advfirewall firewall add rule name="Backend 8081-8082" dir=in action=allow protocol=TCP localport=8081-8082
+```
+
+### 7.3 APK firmado
+El APK firmado está en `app/release/app-release.apk`. La firma se configura en `app/build.gradle.kts` (`signingConfigs`) con el keystore incluido en el repositorio (`app/My_comunidad.jks`).
+Para generarlo: `./gradlew assembleRelease`.
+
+> La app necesita el backend en ejecución y la IP configurada para iniciar sesión y sincronizar.
+
+## 8. Pruebas unitarias
+JUnit 4 + MockK + kotlinx-coroutines-test. **66 pruebas, todas pasan.**
+
+Cobertura de la lógica (Run with Coverage):
+
+| Paquete | Líneas |
+|---|---|
+| `viewmodel` | 91% |
+| `domain` | 100% |
+| `data` | 80% |
+
+Las pantallas Compose (`ui`, `view`, `navigation`) se verificaron manualmente en un celular real.
+
+Ejecutar: clic derecho en `app/src/test/java` → *Run Tests with Coverage*, o `./gradlew testDebugUnitTest`.
+
+## 9. Gestión del proyecto
+- Repositorio: <URL de GitHub>
+- Tablero Trello: <URL de Trello>
